@@ -1,0 +1,113 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Keanggotaan | Pustaka Banua</title>
+<meta name="description" content="Formulir pendaftaran anggota Perpustakaan Politeknik Negeri Banjarmasin.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@400;600&family=Poppins:wght@500;600;700&display=swap" rel="stylesheet">
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="stylesheet" href="assets/css/custom.css">
+</head>
+<body class="bg-white text-ink font-body" data-page="keanggotaan">
+<a href="#konten" class="skip-link">Lewati ke konten utama</a>
+<div class="bg-forest text-white text-xs">
+  <div class="max-w-6xl mx-auto px-4 h-9 flex items-center justify-between">
+    <ul class="flex items-center gap-4 sm:gap-6">
+      <li><a class="util-link" href="#">SIAKAD</a></li>
+      <li><a class="util-link" href="#">E-Learning</a></li>
+      <li><a class="util-link" href="#">Jurnal Online</a></li>
+    </ul>
+    <div class="flex items-center gap-2" role="group" aria-label="Pilih bahasa">
+      <span class="hidden sm:inline">Bahasa:</span>
+      <button type="button" class="lang-btn is-on" aria-pressed="true" data-lang="id">ID</button>
+      <button type="button" class="lang-btn" aria-pressed="false" data-lang="en">EN</button>
+    </div>
+  </div>
+</div>
+<header class="sticky top-0 z-40 bg-white border-b border-line">
+  <nav class="max-w-6xl mx-auto px-4 h-16 flex items-center justify-between" aria-label="Navigasi utama">
+    <a href="index.html" class="flex items-center gap-3" aria-label="Pustaka Banua, kembali ke beranda">
+      <span class="logo-mark" aria-hidden="true">PB</span>
+      <span class="leading-tight"><span class="block font-head font-semibold text-forest">Pustaka Banua</span><span class="block text-[11px] text-muted">Perpustakaan Politeknik Negeri Banjarmasin</span></span>
+    </a>
+    <ul class="hidden lg:flex items-center gap-8 font-head text-sm font-medium">
+      <li><a class="nav-link" href="index.html" data-nav="index">Beranda</a></li>
+      <li><a class="nav-link" href="katalog.html" data-nav="katalog">Katalog</a></li>
+      <li><a class="nav-link" href="index.html#layanan" data-nav="layanan">Layanan</a></li>
+      <li><a class="nav-link" href="index.html#pengumuman" data-nav="berita">Berita</a></li>
+    </ul>
+    <div class="flex items-center gap-3">
+      <a href="keanggotaan.html" class="btn-primary whitespace-nowrap hidden sm:inline-flex" data-nav="keanggotaan">Daftar Anggota</a>
+      <button id="menu-btn" type="button" class="grid lg:hidden icon-btn" aria-label="Buka menu navigasi" aria-expanded="false" aria-controls="mobile-menu">
+        <svg width="24" height="24" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
+      </button>
+    </div>
+  </nav>
+  <div id="mobile-menu" class="hidden lg:hidden border-t border-line bg-white">
+    <ul class="max-w-6xl mx-auto px-4 py-3 flex flex-col font-head text-sm font-medium">
+      <li><a class="mobile-link" href="index.html" data-nav="index">Beranda</a></li>
+      <li><a class="mobile-link" href="katalog.html" data-nav="katalog">Katalog</a></li>
+      <li><a class="mobile-link" href="index.html#layanan">Layanan</a></li>
+      <li><a class="mobile-link" href="index.html#pengumuman">Berita</a></li>
+      <li class="pt-2"><a href="keanggotaan.html" class="btn-primary inline-flex w-full justify-center">Daftar Anggota</a></li>
+    </ul>
+  </div>
+</header>
+<main id="konten">
+
+<div class="bg-mint">
+<div class="max-w-6xl mx-auto px-4 py-10 grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1fr)_320px]">
+  <section aria-labelledby="judul-form">
+    <h1 id="judul-form" class="font-head font-bold text-3xl text-forest">Formulir Keanggotaan Perpustakaan</h1>
+    <p class="text-muted mt-2">Daftarkan diri Anda sebagai anggota aktif Pustaka Banua untuk meminjam koleksi buku cetak dan mengakses jurnal elektronik.</p>
+    <div id="form-ok" class="hidden mt-6 rounded-2xl border border-emerald-700 bg-emerald-50 text-emerald-900 p-4" role="alert" tabindex="-1"><strong>Pendaftaran terkirim.</strong> Aktivasi akun diproses maksimal 1x24 jam. Periksa email kampus Anda.</div>
+    <form id="member-form" class="card mt-6 space-y-5" novalidate>
+      <div><label for="nama" class="label">Nama Lengkap</label><input id="nama" name="nama" type="text" class="field" placeholder="Masukkan nama lengkap sesuai KTM atau KTP" autocomplete="name" aria-describedby="nama-h nama-e" required><p id="nama-h" class="hint">Ditulis lengkap tanpa singkatan untuk pencetakan kartu anggota.</p><p id="nama-e" class="err" role="alert"></p></div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div><label for="nim" class="label">NIM / NIP</label><input id="nim" name="nim" type="text" inputmode="numeric" class="field" placeholder="Contoh: C030325011" aria-describedby="nim-h nim-e" required><p id="nim-h" class="hint">Sesuai KTM atau kartu pegawai aktif.</p><p id="nim-e" class="err" role="alert"></p></div>
+        <div><label for="prodi" class="label">Program Studi</label><select id="prodi" name="prodi" class="field" aria-describedby="prodi-e" required><option value="">Pilih program studi</option><option>D3 Teknik Informatika</option><option>D3 Sistem Informasi</option><option>D3 Teknik Mesin</option><option>Dosen / Staf</option></select><p id="prodi-e" class="err" role="alert"></p></div>
+      </div>
+      <div class="grid gap-5 sm:grid-cols-2">
+        <div><label for="email" class="label">Email Kampus</label><input id="email" name="email" type="email" class="field" placeholder="nama@poliban.ac.id" autocomplete="email" aria-describedby="email-h email-e" required><p id="email-h" class="hint">Tautan aktivasi dikirim ke email kampus.</p><p id="email-e" class="err" role="alert"></p></div>
+        <div><label for="wa" class="label">Nomor WhatsApp</label><input id="wa" name="wa" type="tel" inputmode="tel" class="field" placeholder="0812-xxxx-xxxx" autocomplete="tel" aria-describedby="wa-h wa-e" required><p id="wa-h" class="hint">Untuk pengingat pengembalian buku.</p><p id="wa-e" class="err" role="alert"></p></div>
+      </div>
+      <div class="flex flex-wrap gap-3 pt-2"><button type="submit" class="btn-primary inline-flex">Kirim Pendaftaran</button><button type="reset" class="btn-outline inline-flex">Batal</button></div>
+    </form>
+  </section>
+  <aside class="space-y-4" aria-label="Informasi keanggotaan">
+    <div class="card"><h2 class="font-head font-semibold text-lg">Syarat Keanggotaan</h2>
+      <ul class="mt-3 space-y-2 text-sm text-muted list-disc pl-5"><li>Mahasiswa aktif, dosen, atau tenaga kependidikan Politeknik Negeri Banjarmasin.</li><li>Memiliki Kartu Tanda Mahasiswa (KTM) atau kartu pegawai yang masih berlaku.</li><li>Menggunakan alamat email resmi institusi untuk aktivasi akun SSO jurnal.</li><li>Bersedia mematuhi batas waktu peminjaman maksimal 14 hari kerja.</li></ul></div>
+    <div class="card"><h2 class="font-head font-semibold text-lg">Bantuan Verifikasi</h2><p class="mt-2 text-sm text-muted">Jika mengalami kendala aktivasi, hubungi meja layanan sirkulasi di Lantai 1 atau kirim pesan ke pustaka@poliban.ac.id.</p></div>
+  </aside>
+</div></div>
+
+</main>
+<footer class="bg-forest text-white mt-0">
+  <div class="max-w-6xl mx-auto px-4 py-12 grid gap-8 sm:grid-cols-2 lg:grid-cols-4">
+    <div>
+      <p class="font-head font-semibold text-lg flex items-center gap-2"><span class="logo-mark logo-light" aria-hidden="true">PB</span> Pustaka Banua</p>
+      <p class="mt-3 text-sm text-mintsoft leading-relaxed">Politeknik Negeri Banjarmasin, Jl. Brigjen H. Hasan Basri, Kayutangi, Banjarmasin 70123.</p>
+    </div>
+    <div>
+      <h2 class="font-head font-semibold text-base">Jam Buka</h2>
+      <ul class="mt-3 text-sm text-mintsoft space-y-1"><li>Senin - Kamis: 08.00 - 20.00 WITA</li><li>Jumat: 08.00 - 17.00 WITA</li><li>Sabtu: 08.00 - 14.00 WITA</li></ul>
+    </div>
+    <div>
+      <h2 class="font-head font-semibold text-base">Kontak Resmi &amp; Tautan</h2>
+      <p class="mt-3 text-sm text-mintsoft">pustaka@poliban.ac.id</p>
+      <ul class="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm"><li><a class="foot-link" href="index.html">Beranda</a></li><li><a class="foot-link" href="katalog.html">Katalog</a></li><li><a class="foot-link" href="keanggotaan.html">Keanggotaan</a></li><li><a class="foot-link" href="index.html#pengumuman">Berita &amp; Layanan</a></li></ul>
+    </div>
+    <div>
+      <h2 class="font-head font-semibold text-base">Media Sosial</h2>
+      <p class="mt-3 text-sm text-mintsoft">Ikuti pembaruan koleksi dan agenda literasi.</p>
+      <ul class="mt-3 flex gap-3 text-sm"><li><a class="chip-light" href="#">Instagram</a></li><li><a class="chip-light" href="#">YouTube</a></li></ul>
+    </div>
+  </div>
+  <div class="border-t border-white/15"><div class="max-w-6xl mx-auto px-4 py-4 text-xs text-mintsoft flex flex-col sm:flex-row justify-between gap-1"><span>&copy; 2026 Pustaka Banua - Perpustakaan Politeknik Negeri Banjarmasin</span><span>Kode Proyek: C030325011</span></div></div>
+</footer>
+<div id="toast" class="toast" role="status" aria-live="polite"></div>
+<script src="assets/js/main.js"></script>
+</body>
+</html>
